@@ -16,6 +16,9 @@ Die Stunden kommen weiterhin in die Stundeneintragung, nicht hierher.
 
 | Datum | Wer | Bereich | Was |
 |---|---|---|---|
+| 29.11.2026 | Leth | Projektmanagement | Pflichtenheft 0.2: Gerüst mit Aufteilung der Kapitel (Abgabe 11.12.2026), Kapitel von Leth fertig (Einleitung, Architektur, Backend-Technologie, Konten und Rollen, Benachrichtigungen, Schnittstellen, Tests, Entwicklung) (PR #77) |
+| 29.11.2026 | Leth | Backend | Entscheidung: Registrierung ohne User Enumeration (gleiche Antwort für neue und vorhandene E-Mail-Adressen), Issue #20 angepasst |
+| 29.11.2026 | Leth | Git/Repo | Kanban-Board „ARA Kanban“ angelegt, alle Issues eingeordnet |
 | 28.11.2026 | Leth | Projektmanagement | Projekthandbuch 1.0: Organisation, Projektstrukturplan, Meilensteine, Risikoliste, Kommunikation, Arbeitsweise (PR #76, Issue #14) |
 | 28.11.2026 | Leth | Projektmanagement | Arbeit mit GitHub-Issues eingeführt: Vorlagen für Aufgaben, Fehler und Pull Requests, Meilensteine, Labels, 62 Issues aus den Arbeitspaketen, Kanban-Board (PR #13) |
 | 28.11.2026 | Leth | Backend | Backend-Grundgerüst angelegt: Solution mit Ara.Api, Ara.Core, Ara.Infrastructure und zwei Testprojekten, SQLite, Identity mit Cookie, Swagger, Problem Details, erste Tests, dazu UML-Diagramme mit Erklärung (`backend/docs`) (PR #12) |

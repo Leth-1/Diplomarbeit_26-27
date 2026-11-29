@@ -14,7 +14,7 @@ Bisher laufen Terminvergabe, Koordination und Abrechnung manuell (Telefon, E-Mai
 
 - **Lastenheft:** Version 0.4 am 24.11.2026 von der Auftraggeberin freigegeben (siehe `Projektmanagment/Freigabe_Lastenheft_ARA_v0.4.pdf`)
 - **Aktuelle Fassung:** Lastenheft 1.0 mit der vereinbarten Änderung: Statt der Checkbox „Ich bin Student/in“ laden Studierende ihren Studierendenausweis hoch. Schriftliche Bestätigung der Änderung durch die Auftraggeberin ausstehend.
-- **Nächster Schritt:** offene Punkte mit der Ordination klären, danach Pflichtenheft
+- **Nächster Schritt:** Pflichtenheft fertigstellen (Kapitel bis 11.12.2026, Freigabe bis 18.12.2026)
 - **Code:** Backend-Grundgerüst in [`backend/`](backend/) (ASP.NET Core, SQLite, Tests), Startanleitung in [`backend/README.md`](backend/README.md)
 
 Was zuletzt gemacht wurde, steht im [Projektjournal](Projektmanagment/Journal.md).
@@ -91,6 +91,7 @@ Alle Projektdokumente liegen im Ordner [`Projektmanagment/`](Projektmanagment/):
 | `Lastenheft_ARA_Version1.0_25.11.docx` / `.pdf` | Lastenheft, aktuelle Version 1.0 (Version 0.4 ist in der Git-Historie) |
 | `Freigabe_Lastenheft_ARA_v0.4.pdf` | Freigabe des Lastenhefts durch die Auftraggeberin (unterschrieben, 24.11.2026) |
 | `Erklärung.docx` / `.pdf` | Erklärung zur Diplomarbeit mit den individuellen Aufgabenstellungen (unterschrieben) |
+| `Pflichtenheft_ARA_Version0.2.docx` / `.pdf` | Pflichtenheft in Arbeit: Gliederung, Aufteilung der Kapitel (Abgabe 11.12.2026), Freigabe bis 18.12.2026 |
 | `Projekthandbuch_ARA.md` / `.pdf` | Projekthandbuch: Organisation, Projektstrukturplan, Meilensteine, Risiken, Kommunikation, Arbeitsweise |
 | `Journal.md` | Projektjournal: wer hat wann was gemacht |
 | `ARA_Flach_4_Querformat.png` / `.svg` | Projektlogo |
