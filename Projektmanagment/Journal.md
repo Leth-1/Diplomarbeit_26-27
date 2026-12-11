@@ -16,6 +16,7 @@ Die Stunden kommen weiterhin in die Stundeneintragung, nicht hierher.
 
 | Datum | Wer | Bereich | Was |
 |---|---|---|---|
+| 11.12.2026 | Leth | Git/Repo | Pre-push-Hook: Push wird abgebrochen, wenn geänderter Code nicht kompiliert; `.gitattributes` für einheitliche Zeilenenden (PR #78) |
 | 29.11.2026 | Leth | Projektmanagement | Pflichtenheft 0.2: Gerüst mit Aufteilung der Kapitel (Abgabe 11.12.2026), Kapitel von Leth fertig (Einleitung, Architektur, Backend-Technologie, Konten und Rollen, Benachrichtigungen, Schnittstellen, Tests, Entwicklung) (PR #77) |
 | 29.11.2026 | Leth | Backend | Entscheidung: Registrierung ohne User Enumeration (gleiche Antwort für neue und vorhandene E-Mail-Adressen), Issue #20 angepasst |
 | 29.11.2026 | Leth | Git/Repo | Kanban-Board „ARA Kanban“ angelegt, alle Issues eingeordnet |

@@ -103,6 +103,7 @@ Alle Projektdokumente liegen im Ordner [`Projektmanagment/`](Projektmanagment/):
 - **Nur Feature-Branches:** Branch-Namen müssen mit `feature/` beginnen, z. B. `feature/24-datenbankschema`.
 - **Aufgaben als Issues:** Jede Aufgabe ist ein GitHub-Issue mit verantwortlicher Person und Meilenstein. Den Stand zeigt das Kanban-Board (Offen → In Arbeit → Review → Erledigt). Höchstens 2 eigene Issues gleichzeitig in Arbeit.
 - **Branch mit Issue-Nummer:** z. B. `feature/14-registrierung` für Issue #14. Im Pull Request `Closes #14` schreiben, dann schließt sich das Issue beim Mergen automatisch.
+- **Build-Check vor dem Push:** Einmal nach dem Klonen `git config core.hooksPath .githooks` ausführen. Danach bricht `git push` ab, wenn das Backend (später auch das Frontend) nicht kompiliert.
 - **Journal pflegen:** Wer etwas erledigt, trägt es in [`Journal.md`](Projektmanagment/Journal.md) ein, am besten im selben Pull Request.
 
 ```bash
