@@ -1,0 +1,68 @@
+#!/bin/sh
+# ARA pre-push-Hook: verhindert einen Push, wenn das Backend (oder später das Frontend)
+# nicht kompiliert. Einmalig einrichten mit:
+#   git config core.hooksPath .githooks
+# Im Notfall überspringen (nicht empfohlen): git push --no-verify
+# Die eigentliche Absicherung ist die CI auf GitHub; dieser Hook spart nur Zeit.
+
+ZERO=0000000000000000000000000000000000000000
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT" || exit 1
+
+backend=0
+frontend=0
+
+# Git liefert pro gepushtem Branch: <lokaler Ref> <lokaler SHA> <entfernter Ref> <entfernter SHA>
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$ZERO" ] && continue            # Branch wird gelöscht: nichts zu prüfen
+  if [ "$remote_sha" = "$ZERO" ]; then              # neuer Branch: gegen main vergleichen
+    base=$(git merge-base "$local_sha" origin/main 2>/dev/null)
+  else
+    base=$remote_sha
+  fi
+  if [ -z "$base" ]; then
+    files=$(git ls-tree -r --name-only "$local_sha")
+  else
+    files=$(git diff --name-only "$base" "$local_sha")
+  fi
+  # Nur Code-Dateien lösen einen Build aus, Doku (README, docs/, Bilder) nicht
+  echo "$files" | grep -Eq '^backend/.*\.(cs|csproj|sln|slnx|props|targets|json)$' && backend=1
+  echo "$files" | grep -Eq '^frontend/.*\.(ts|tsx|js|jsx|mjs|cjs|json|css|scss|html|vue)$' && frontend=1
+done
+
+if [ $backend -eq 0 ] && [ $frontend -eq 0 ]; then
+  exit 0
+fi
+
+if [ -n "$(git status --porcelain -- backend frontend)" ]; then
+  echo "pre-push: Hinweis: Es gibt nicht committete Änderungen in backend/ oder frontend/."
+  echo "          Gebaut wird der aktuelle Stand im Ordner, nicht nur das, was gepusht wird."
+fi
+
+if [ $backend -eq 1 ] && [ -f backend/Ara.sln ]; then
+  echo "pre-push: Backend wird gebaut ..."
+  if ! command -v dotnet >/dev/null 2>&1; then
+    echo "pre-push: dotnet nicht gefunden, Build übersprungen."
+  elif ! dotnet build backend/Ara.sln -nologo -v quiet -clp:ErrorsOnly; then
+    echo ""
+    echo "pre-push: ABGEBROCHEN – das Backend kompiliert nicht. Fehler oben beheben, committen, erneut pushen."
+    exit 1
+  else
+    echo "pre-push: Backend kompiliert."
+  fi
+fi
+
+if [ $frontend -eq 1 ] && [ -f frontend/package.json ]; then
+  echo "pre-push: Frontend wird gebaut ..."
+  if ! command -v npm >/dev/null 2>&1; then
+    echo "pre-push: npm nicht gefunden, Build übersprungen."
+  elif ! npm run --prefix frontend --silent build; then
+    echo ""
+    echo "pre-push: ABGEBROCHEN – das Frontend baut nicht. Fehler oben beheben, committen, erneut pushen."
+    exit 1
+  else
+    echo "pre-push: Frontend baut."
+  fi
+fi
+
+exit 0
