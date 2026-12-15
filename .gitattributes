@@ -1,0 +1,17 @@
+# Zeilenenden einheitlich halten (Windows und andere Systeme im Team)
+* text=auto
+
+# Shell-Skripte und Git-Hooks brauchen LF, sonst laufen sie nicht
+.githooks/* text eol=lf
+*.sh        text eol=lf
+
+# Windows-spezifische Dateien
+*.sln       text eol=crlf
+*.ps1       text eol=crlf
+
+# Binärdateien nie verändern oder zusammenführen
+*.docx binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.xlsx binary
