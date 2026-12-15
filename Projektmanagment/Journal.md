@@ -16,6 +16,7 @@ Die Stunden kommen weiterhin in die Stundeneintragung, nicht hierher.
 
 | Datum | Wer | Bereich | Was |
 |---|---|---|---|
+| 15.12.2026 | Leth | Projektmanagement | Pflichtenheft 1.0 (Endfassung zur Freigabe): Kapitel 9 (OWASP Top 10, Schutzmaßnahmen, Pentest) und 10 (Rechtsgrundlagen, Verzeichnis, DSFA, Betroffenenrechte) ergänzt, 6.4/6.5/7.3 an Datenmodell und Schnittstellen angeglichen, offene Punkte P1–P9, Bearbeitungshinweise entfernt |
 | 15.12.2026 | Julius | Projektmanagement | Pflichtenheft: Datenbankvergleich, Datenmodell, Verfügbarkeit und Preise, Buchungslogik sowie Auswertung und Export ausgearbeitet und an Leth zum Review übergeben (PR #83). |
 | 15.12.2026 | Kamel | Projektmanagement | Pflichtenheft: Storno auf 48 Stunden mit Einzelfall-Ausnahmen durch das Personal, Erstattungsablauf, Stripe Identity gestrichen, Korrekturen nach Review (PR #81) |
 | 15.12.2026 | Leth | Projektmanagement | Omars Kapitel 4.4 und 8 (mit Sitemap und 10 Mockups) ins Haupt-Pflichtenheft übernommen, separates PDF entfernt; Pflichtenheft jetzt Version 0.3 in einem Dokument |
