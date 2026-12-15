@@ -16,6 +16,7 @@ Die Stunden kommen weiterhin in die Stundeneintragung, nicht hierher.
 
 | Datum | Wer | Bereich | Was |
 |---|---|---|---|
+| 15.12.2026 | Julius | Projektmanagement | Pflichtenheft: Datenbankvergleich, Datenmodell, Verfügbarkeit und Preise, Buchungslogik sowie Auswertung und Export ausgearbeitet und an Leth zum Review übergeben (PR #83). |
 | 15.12.2026 | Kamel | Projektmanagement | Pflichtenheft: Storno auf 48 Stunden mit Einzelfall-Ausnahmen durch das Personal, Erstattungsablauf, Stripe Identity gestrichen, Korrekturen nach Review (PR #81) |
 | 15.12.2026 | Leth | Projektmanagement | Omars Kapitel 4.4 und 8 (mit Sitemap und 10 Mockups) ins Haupt-Pflichtenheft übernommen, separates PDF entfernt; Pflichtenheft jetzt Version 0.3 in einem Dokument |
 | 13.12.2026 | Omar | Frontend | Pflichtenheft Kapitel 4.4 (Frameworkvergleich React, Angular, Vue) und 8 (Benutzeroberfläche mit Sitemap und Mockups) geschrieben, als PDF im Ordner Projektmanagment abgelegt (PR #80) |
