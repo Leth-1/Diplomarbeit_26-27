@@ -1,6 +1,6 @@
 #!/bin/sh
-# ARA pre-push-Hook: verhindert einen Push, wenn das Backend (oder später das Frontend)
-# nicht kompiliert. Einmalig einrichten mit:
+# ARA pre-push-Hook: verhindert einen Push, wenn das Backend nicht kompiliert oder ein
+# Test fehlschlägt (dotnet test), bzw. wenn das Frontend nicht baut. Einmalig einrichten mit:
 #   git config core.hooksPath .githooks
 # Im Notfall überspringen (nicht empfohlen): git push --no-verify
 # Die eigentliche Absicherung ist die CI auf GitHub; dieser Hook spart nur Zeit.
@@ -40,15 +40,19 @@ if [ -n "$(git status --porcelain -- backend frontend)" ]; then
 fi
 
 if [ $backend -eq 1 ] && [ -f backend/Ara.sln ]; then
-  echo "pre-push: Backend wird gebaut ..."
+  echo "pre-push: Backend wird gebaut und getestet (dotnet test) ..."
   if ! command -v dotnet >/dev/null 2>&1; then
-    echo "pre-push: dotnet nicht gefunden, Build übersprungen."
+    echo "pre-push: dotnet nicht gefunden, Build und Tests übersprungen."
   elif ! dotnet build backend/Ara.sln -nologo -v quiet -clp:ErrorsOnly; then
     echo ""
     echo "pre-push: ABGEBROCHEN – das Backend kompiliert nicht. Fehler oben beheben, committen, erneut pushen."
     exit 1
+  elif ! dotnet test backend/Ara.sln --no-build -nologo -v quiet; then
+    echo ""
+    echo "pre-push: ABGEBROCHEN – mindestens ein Test schlägt fehl. Fehler oben beheben, committen, erneut pushen."
+    exit 1
   else
-    echo "pre-push: Backend kompiliert."
+    echo "pre-push: Backend kompiliert, alle Tests grün."
   fi
 fi
 
