@@ -1,4 +1,6 @@
+using Ara.Core.Benachrichtigungen;
 using Ara.Core.Konten;
+using Ara.Infrastructure.Email;
 using Ara.Infrastructure.Persistenz;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +24,10 @@ public static class DependencyInjection
             options.UseSqlite(connectionString)
                    .AddInterceptors(sp.GetRequiredService<SqlitePragmaInterceptor>());
         });
+
+        // E-Mail-Versand per SMTP (MailKit), Einstellungen aus dem Abschnitt "Email".
+        services.AddOptions<EmailOptionen>().BindConfiguration(EmailOptionen.Abschnitt);
+        services.AddTransient<IEmailVersand, SmtpEmailVersand>();
 
         return services;
     }

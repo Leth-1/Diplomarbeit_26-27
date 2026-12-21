@@ -27,6 +27,32 @@ Dann im Browser: https://localhost:7075/swagger
 
 Beim Start legt die API die Datenbank `src/Ara.Api/ara.db` an, spielt die Migrationen ein und erstellt die Rollen `Studierende` und `Personal`. Die Datei ist in `.gitignore` und kommt nicht ins Repo.
 
+## E-Mail in der Entwicklung (Mailpit)
+
+Die API verschickt E-Mails (z. B. Bestätigungslinks) per SMTP mit MailKit. In der Entwicklung geht nichts an echte Adressen, sondern alles an [Mailpit](https://mailpit.axllent.org/), einen lokalen Test-Mailserver mit Weboberfläche. `appsettings.Development.json` zeigt schon darauf (`localhost:1025`, ohne TLS).
+
+Mailpit starten, entweder mit Docker:
+
+```bash
+docker run -d --name mailpit -p 8025:8025 -p 1025:1025 axllent/mailpit
+```
+
+oder ohne Docker: `mailpit.exe` von den [GitHub-Releases](https://github.com/axllent/mailpit/releases) holen und starten (ohne Parameter, nimmt dieselben Ports).
+
+Danach alle verschickten Mails unter http://localhost:8025 ansehen. Läuft Mailpit nicht, schlägt der Versand fehl und die API antwortet mit 500.
+
+Einstellungen im Abschnitt `Email` (`SmtpHost`, `SmtpPort`, `StartTls`, `Absender`, `AbsenderName`, optional `Benutzername` und `Passwort`). Zugangsdaten für einen echten Mailserver nur mit `dotnet user-secrets` setzen, nie in appsettings.json. In den Tests ersetzt `FakeEmailVersand` den echten Versand, siehe `AraApiFactory.Emails`.
+
+## Konten und Anmeldung
+
+Endpunkte unter `/api/v1/konten` (Details in Swagger): `registrieren`, `email-bestaetigen`, `bestaetigung-senden`, `anmelden`, `abmelden`, `ich`.
+
+- Anmeldung mit Cookie `ara.auth` (HttpOnly, Secure, nur über https). CORS ist nicht eingerichtet: Das Frontend spricht die API in der Entwicklung am einfachsten über einen Vite-Proxy (`/api` → `https://localhost:7075`) an, dann ist das Cookie ein normales First-Party-Cookie.
+- Keine Antwort verrät, ob es zu einer Adresse ein Konto gibt: Registrieren und Bestätigung-senden antworten immer mit 202, Anmelden bei jedem Fehler mit demselben 401.
+- Bestätigungslinks zeigen auf das Frontend (`Frontend:BasisUrl`, in der Entwicklung `http://localhost:5173`): `/email-bestaetigen?benutzerId=..&token=..`. Die Seite schickt beide Werte unverändert an `POST /api/v1/konten/email-bestaetigen`. Gültig 24 Stunden.
+- Nach 5 falschen Passwörtern ist das Konto 15 Minuten gesperrt.
+- Anmelden, Registrieren und Bestätigung-senden sind zusammen auf 10 Anfragen pro Minute und IP-Adresse begrenzt (Abschnitt `AnfrageBegrenzung`), danach 429 mit `Retry-After`.
+
 ## Tests
 
 ```bash
