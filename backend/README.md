@@ -27,6 +27,22 @@ Dann im Browser: https://localhost:7075/swagger
 
 Beim Start legt die API die Datenbank `src/Ara.Api/ara.db` an, spielt die Migrationen ein und erstellt die Rollen `Studierende` und `Personal`. Die Datei ist in `.gitignore` und kommt nicht ins Repo.
 
+## E-Mail in der Entwicklung (Mailpit)
+
+Die API verschickt E-Mails (z. B. Bestätigungslinks) per SMTP mit MailKit. In der Entwicklung geht nichts an echte Adressen, sondern alles an [Mailpit](https://mailpit.axllent.org/), einen lokalen Test-Mailserver mit Weboberfläche. `appsettings.Development.json` zeigt schon darauf (`localhost:1025`, ohne TLS).
+
+Mailpit starten, entweder mit Docker:
+
+```bash
+docker run -d --name mailpit -p 8025:8025 -p 1025:1025 axllent/mailpit
+```
+
+oder ohne Docker: `mailpit.exe` von den [GitHub-Releases](https://github.com/axllent/mailpit/releases) holen und starten (ohne Parameter, nimmt dieselben Ports).
+
+Danach alle verschickten Mails unter http://localhost:8025 ansehen. Läuft Mailpit nicht, schlägt der Versand fehl und die API antwortet mit 500.
+
+Einstellungen im Abschnitt `Email` (`SmtpHost`, `SmtpPort`, `StartTls`, `Absender`, `AbsenderName`, optional `Benutzername` und `Passwort`). Zugangsdaten für einen echten Mailserver nur mit `dotnet user-secrets` setzen, nie in appsettings.json. In den Tests ersetzt `FakeEmailVersand` den echten Versand, siehe `AraApiFactory.Emails`.
+
 ## Tests
 
 ```bash
