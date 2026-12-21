@@ -42,3 +42,13 @@ public class BestaetigungSendenAnfrage
 
 /// <summary>Antwort, wenn die API eine E-Mail verschickt (oder bewusst nicht verrät, ob sie eine verschickt hat).</summary>
 public record HinweisAntwort(string Nachricht);
+
+/// <summary>Anmelden mit E-Mail-Adresse und Passwort.</summary>
+public class AnmeldenAnfrage
+{
+    [Required, EmailAddress, StringLength(256)]
+    public string Email { get; init; } = "";
+
+    [Required, StringLength(128)]
+    public string Passwort { get; init; } = "";
+}

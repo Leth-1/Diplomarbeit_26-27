@@ -20,6 +20,9 @@ public static partial class KontoHelfer
     public static Task<HttpResponseMessage> EmailBestaetigenAsync(this HttpClient client, Guid benutzerId, string token) =>
         client.PostAsJsonAsync("/api/v1/konten/email-bestaetigen", new { benutzerId, token });
 
+    public static Task<HttpResponseMessage> AnmeldenAsync(this HttpClient client, string email, string passwort = GutesPasswort) =>
+        client.PostAsJsonAsync("/api/v1/konten/anmelden", new { email, passwort });
+
     /// <summary>Liest BenutzerId und Token aus dem Bestätigungslink in der E-Mail.</summary>
     public static (Guid BenutzerId, string Token) BestaetigungsLink(EmailNachricht nachricht)
     {

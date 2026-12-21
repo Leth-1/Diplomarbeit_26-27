@@ -12,6 +12,7 @@ builder.Services.AddInfrastruktur();
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddAraAnmeldung();     // Identity mit Cookie, siehe Einrichtung/AnmeldungEinrichtung.cs
+builder.Services.AddAraAnfrageBegrenzung();  // Rate Limiting für Anmelden und Registrieren (429)
 
 var app = builder.Build();
 
@@ -29,6 +30,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 

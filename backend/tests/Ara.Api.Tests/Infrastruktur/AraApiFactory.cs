@@ -23,6 +23,9 @@ public class AraApiFactory : WebApplicationFactory<Program>
     /// <summary>Alle E-Mails, die die API in diesem Testlauf verschickt hat.</summary>
     public FakeEmailVersand Emails { get; } = new();
 
+    /// <summary>Erlaubte Anfragen pro Minute an Anmelden und Registrieren. Abgeleitete Factorys können das senken.</summary>
+    protected virtual int KontenAnfragenProFenster => 100_000;
+
     public AraApiFactory()
     {
         _halteVerbindung = new SqliteConnection(_connectionString);
@@ -33,6 +36,9 @@ public class AraApiFactory : WebApplicationFactory<Program>
     {
         builder.UseEnvironment("Development");
         builder.UseSetting("ConnectionStrings:Ara", _connectionString);
+        // Alle Testanfragen kommen von derselben (leeren) IP-Adresse. Damit die Begrenzung keine anderen Tests
+        // stört, ist sie hier praktisch aus. Den 429-Fall prüft AnfrageBegrenzungTests mit einem kleinen Wert.
+        builder.UseSetting("AnfrageBegrenzung:KontenAnfragenProFenster", KontenAnfragenProFenster.ToString());
 
         builder.ConfigureTestServices(services =>
         {
