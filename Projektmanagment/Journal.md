@@ -16,6 +16,9 @@ Die Stunden kommen weiterhin in die Stundeneintragung, nicht hierher.
 
 | Datum | Wer | Bereich | Was |
 |---|---|---|---|
+| 22.12.2026 | Leth | Backend | Konten: E-Mail-Versand mit MailKit/Mailpit, Registrierung mit E-Mail-Bestätigung (ohne User Enumeration), Anmelden/Abmelden mit Sperre und Rate Limiting; 48 Tests (PR #90, #19–#21) |
+| 22.12.2026 | Leth | Git/Repo | CI mit GitHub Actions (Build, Tests, Prüfung auf verwundbare Pakete) als Pflicht-Check für main; Microsoft- und EF-Core-Pakete auf 10.0.16 (zwei Sicherheitslücken behoben) (PR #88, #17) |
+| 22.12.2026 | Leth | Projektmanagement | Teststrategie 0.1 (PR #87) und Projekthandbuch 1.1 mit agiler Arbeitsweise und Definition of Done (PR #89, Feedback Herr Graf #85) zur Abstimmung im Team vorgelegt |
 | 16.12.2026 | Leth | Git/Repo | Pre-push-Hook führt zusätzlich `dotnet test` aus: Push wird abgebrochen, wenn ein Backend-Test fehlschlägt |
 | 15.12.2026 | Leth | Projektmanagement | Pflichtenheft 1.0 (Endfassung zur Freigabe): Kapitel 9 (OWASP Top 10, Schutzmaßnahmen, Pentest) und 10 (Rechtsgrundlagen, Verzeichnis, DSFA, Betroffenenrechte) ergänzt, 6.4/6.5/7.3 an Datenmodell und Schnittstellen angeglichen, offene Punkte P1–P9, Bearbeitungshinweise entfernt |
 | 15.12.2026 | Julius | Projektmanagement | Pflichtenheft: Datenbankvergleich, Datenmodell, Verfügbarkeit und Preise, Buchungslogik sowie Auswertung und Export ausgearbeitet und an Leth zum Review übergeben (PR #83). |
