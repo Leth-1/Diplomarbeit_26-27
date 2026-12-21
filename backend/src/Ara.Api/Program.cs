@@ -1,7 +1,5 @@
-using Ara.Core.Konten;
+using Ara.Api.Einrichtung;
 using Ara.Infrastructure;
-using Ara.Infrastructure.Persistenz;
-using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,36 +11,7 @@ builder.Services.AddOpenApi("v1");      // OpenAPI-Beschreibung, daraus erzeugt 
 builder.Services.AddInfrastruktur();
 builder.Services.AddSingleton(TimeProvider.System);
 
-// Anmeldung mit ASP.NET Core Identity und Cookie (F01, F02)
-builder.Services
-    .AddIdentityCore<Benutzer>(o =>
-    {
-        o.User.RequireUniqueEmail = true;
-        o.SignIn.RequireConfirmedEmail = true;
-        o.Password.RequiredLength = 10;
-        o.Password.RequireNonAlphanumeric = false;
-        o.Lockout.MaxFailedAccessAttempts = 5;
-        o.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
-    })
-    .AddRoles<IdentityRole<Guid>>()
-    .AddEntityFrameworkStores<AraDbContext>()
-    .AddSignInManager()
-    .AddDefaultTokenProviders();
-
-builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme).AddIdentityCookies();
-builder.Services.ConfigureApplicationCookie(o =>
-{
-    o.Cookie.Name = "ara.auth";
-    o.Cookie.HttpOnly = true;
-    o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-    o.Cookie.SameSite = SameSiteMode.Lax;
-    o.SlidingExpiration = true;
-    o.ExpireTimeSpan = TimeSpan.FromHours(8);
-    // Eine API leitet nicht auf eine Login-Seite um, sondern antwortet mit 401 bzw. 403.
-    o.Events.OnRedirectToLogin = ctx => { ctx.Response.StatusCode = StatusCodes.Status401Unauthorized; return Task.CompletedTask; };
-    o.Events.OnRedirectToAccessDenied = ctx => { ctx.Response.StatusCode = StatusCodes.Status403Forbidden; return Task.CompletedTask; };
-});
-builder.Services.AddAuthorization();
+builder.Services.AddAraAnmeldung();     // Identity mit Cookie, siehe Einrichtung/AnmeldungEinrichtung.cs
 
 var app = builder.Build();
 
