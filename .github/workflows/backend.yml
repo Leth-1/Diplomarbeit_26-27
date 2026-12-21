@@ -1,0 +1,73 @@
+# CI für das Backend (Issue #17)
+# Läuft bei jedem Pull Request auf main und bei jedem Push auf main.
+# Bewusst OHNE Pfadfilter: Der Job ist ein Required Status Check, und ein
+# Check, der wegen eines Pfadfilters nie startet, würde den PR blockieren.
+name: Backend CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Neuer Push auf denselben PR bricht den alten Lauf ab, spart Minuten
+concurrency:
+  group: backend-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+  SOLUTION: backend/Ara.sln
+
+jobs:
+  build-und-test:
+    # Dieser Name taucht in GitHub als Status Check auf, also nicht umbenennen,
+    # ohne den Required Check im Ruleset mitzuziehen.
+    name: "Backend: Build und Tests"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v7
+
+      - name: .NET 10 einrichten
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      # Wir haben keine packages.lock.json, darum cachen wir den NuGet-Ordner
+      # selbst und nehmen die csproj-Dateien als Schlüssel.
+      - name: NuGet-Cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('backend/**/*.csproj', 'backend/**/Directory.*.props', 'backend/**/global.json') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Abhängigkeiten wiederherstellen
+        run: dotnet restore "$SOLUTION"
+
+      - name: Build
+        run: dotnet build "$SOLUTION" --no-restore -c Release
+
+      - name: Tests
+        run: dotnet test "$SOLUTION" --no-build -c Release --verbosity normal
+
+      # Schlägt fehl, sobald ein (auch transitives) Paket eine bekannte Lücke hat
+      - name: Auf verwundbare NuGet-Pakete prüfen
+        shell: bash
+        run: |
+          dotnet list "$SOLUTION" package --vulnerable --include-transitive 2>&1 | tee vulnerable.txt
+          if grep -q "has the following vulnerable packages" vulnerable.txt; then
+            echo "::error::Verwundbare NuGet-Pakete gefunden, bitte aktualisieren (Details siehe oben)."
+            exit 1
+          fi
+          echo "Keine verwundbaren Pakete gefunden."
