@@ -1,6 +1,6 @@
 # Projekthandbuch – ARA
 
-Raumbuchungsplattform Ordination Kliebergasse · Diplomarbeit 5AAIF, HTL Spengergasse · Version 1.0 · Stand: 28.11.2026 · Verantwortlich: Leth Alkhabour
+Raumbuchungsplattform Ordination Kliebergasse · Diplomarbeit 5AAIF, HTL Spengergasse · Version 1.1 · Stand: 22.12.2026 · Verantwortlich: Leth Alkhabour
 
 ## 1 Projektüberblick
 
@@ -173,7 +173,7 @@ Wahrscheinlichkeit und Auswirkung: niedrig, mittel, hoch. Die Liste wird bei jed
 | Mit wem | Kanal | Regel |
 |---|---|---|
 | Team | WhatsApp-Gruppe | Für alles Schnelle. Antwort innerhalb von 2 Tagen; wer länger nicht erreichbar ist, sagt es vorher. |
-| Team | Teamtreffen | Nach Bedarf, mindestens einmal vor jedem Meilenstein. |
+| Team | Teamtreffen | Alle 2 Wochen am Sprintwechsel (Review, Retrospektive, Planung, siehe Kapitel 7), sonst nach Bedarf; mindestens einmal vor jedem Meilenstein. |
 | Betreuer (Herr Graf) | E-Mail oder Treffen | Leth meldet den Stand bei jedem Meilenstein, sonst bei Bedarf. |
 | Auftraggeberin (Fr. Dr. Greslechner) | E-Mail, Termine vor Ort | Nur über Leth. Änderungen an den Anforderungen immer schriftlich per E-Mail. |
 | Aufgaben und Fortschritt | GitHub-Issues und Board | Nicht im Chat. Was im Chat entschieden wird, kommt als Kommentar ins betroffene Issue. |
@@ -193,6 +193,45 @@ Wahrscheinlichkeit und Auswirkung: niedrig, mittel, hoch. Die Liste wird bei jed
 - Jede Änderung kommt über einen Pull Request mit `Closes #<Issue-Nr>`. Leth gibt frei, danach wird gemergt; das Issue schließt sich automatisch.
 - Jeder Pull Request mit Code bringt Tests mit, `dotnet test` muss grün sein.
 - Regeln für das Backend (Architektur, Migrationen, Geheimnisse) stehen in `backend/README.md`.
+
+**Iterationen**
+
+- Gearbeitet wird in **Sprints von 2 Wochen** (Montag bis Freitag der Folgewoche). Sprint 1 beginnt am **Mo 11.01.2027** nach den Weihnachtsferien.
+- In den Schulferien wird pausiert, der laufende Sprint verlängert sich um die Ferien: Weihnachtsferien 24.12.2026–06.01.2027, Semesterferien 01.–06.02.2027 (Wien), Osterferien. Sprint 2 läuft daher vom 25.01. bis 12.02.2027 und endet direkt vor M2 (15.02.2027).
+- **Sprint-Planung** zu Sprintbeginn: Das Team wählt die Issues für den Sprint aus dem Meilenstein aus, jede Person übernimmt ihre Issues.
+- **Sprint-Review** am Sprintende: Jede Person zeigt ihre erledigten Issues als Demo im laufenden System, nicht nur als Folie. Zu den Reviews an den Meilensteinen wird Herr Graf eingeladen.
+- **Retrospektive** direkt nach dem Review, 15 Minuten: Was lief gut, was lief schlecht, eine konkrete Verbesserung für den nächsten Sprint. Das Ergebnis kommt ins Projektjournal.
+- Review, Retrospektive und Planung des nächsten Sprints finden im selben Teamtreffen am Sprintwechsel statt.
+
+**Rollen und Zeremonien**
+
+| Wer | Rolle | Aufgaben |
+|---|---|---|
+| Leth | Projektleiter, zugleich Scrum Master und Vertretung der Auftraggeberin im Team (Product Owner) | Leitet Planung, Review und Retrospektive; reiht die Issues nach Priorität; pflegt das Board; bringt Feedback von Fr. Dr. Greslechner als Issues ins Team |
+| Julius, Kamel, Omar, Leth | Entwicklungsteam | Jede Person ist für ihre Issues verantwortlich: schätzt, setzt um, testet, zeigt sie im Review und hält die Karte am Board aktuell |
+| Herr Graf | Betreuer | Wird zu den Reviews an den Meilensteinen eingeladen, gibt Feedback (als Issue im Repository) |
+| Fr. Dr. Greslechner | Auftraggeberin | Gibt bei den Meilenstein-Reviews Feedback zum Stand; Änderungen an den Anforderungen schriftlich (siehe Kapitel 6) |
+
+**Definition of Done**
+
+Ein Issue ist erst erledigt, wenn alle zutreffenden Punkte erfüllt sind:
+
+- [ ] Code ist über einen Pull Request von einem Branch `feature/...` eingebracht, der Pull Request enthält `Closes #<Issue-Nr>`.
+- [ ] CI ist grün, inklusive aller Tests (#17); bis die CI läuft, sind `dotnet test` und der Pre-Push-Hook lokal grün.
+- [ ] Review und Freigabe durch die CODEOWNERS (Leth).
+- [ ] Neuer Code hat Tests.
+- [ ] Doku ist nachgeführt: `backend/README.md`, OpenAPI-Beschreibung, bei geänderten Anforderungen das Pflichtenheft.
+- [ ] Eintrag im Projektjournal.
+- [ ] Issue ist geschlossen, die Karte steht in „Erledigt“.
+- [ ] Bei Dokumenten: PDF neu erzeugt und mit eingecheckt.
+
+**Board-Pflege**
+
+- Die Karte wird verschoben, sobald sich der Stand der Arbeit ändert: Wer anfängt, zieht sie nach „In Arbeit“ (Limit siehe oben unter „Aufgaben“).
+- „Review“ heißt: Der Pull Request ist offen und wartet auf Freigabe.
+- Ein Issue wird geschlossen, sobald es erledigt ist, und die Karte kommt nach „Erledigt“. Das Board verschiebt Karten nicht automatisch. Issues, die nicht über `Closes #<Issue-Nr>` geschlossen werden, schließt die verantwortliche Person selbst, sobald sie erledigt sind (Beispiel #15).
+- Leth prüft das Board einmal pro Woche, spätestens vor dem Teamtreffen.
+- Karten, die länger als 2 Wochen in derselben Spalte stehen, werden im nächsten Teamtreffen besprochen: aufteilen, neu zuweisen oder verschieben.
 
 **Werkzeuge**
 
@@ -220,7 +259,7 @@ Wahrscheinlichkeit und Auswirkung: niedrig, mittel, hoch. Die Liste wird bei jed
 | Erklärung zur Diplomarbeit | `Projektmanagment/Erklärung.docx` / `.pdf` | Leth |
 | Projekthandbuch (dieses Dokument) | `Projektmanagment/Projekthandbuch_ARA.md` / `.pdf` | Leth |
 | Projektjournal | `Projektmanagment/Journal.md` | alle |
-| Pflichtenheft | folgt (M1) | Leth, Kapitel von allen |
+| Pflichtenheft 1.0 | `Projektmanagment/Pflichtenheft_ARA_Version1.0.docx` / `.pdf` | Leth, Kapitel von allen |
 | Backend-Anleitung und Regeln | `backend/README.md` | Leth |
 | UML Backend | `backend/docs/UML_Backend_Grundgeruest.pdf` | Leth |
 | Aufgaben und Meilensteine | GitHub Issues und Projects | alle |
@@ -232,3 +271,4 @@ Wahrscheinlichkeit und Auswirkung: niedrig, mittel, hoch. Die Liste wird bei jed
 | Version | Datum | Änderung | Wer |
 |---|---|---|---|
 | 1.0 | 28.11.2026 | Erste Fassung | Leth |
+| 1.1 | 22.12.2026 | Arbeitsweise konkretisiert: Sprints, Rollen und Zeremonien, Definition of Done, Board-Pflege (Feedback Herr Graf, #85) | Leth |
