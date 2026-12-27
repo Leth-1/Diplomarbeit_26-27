@@ -9,6 +9,9 @@
 *.sln       text eol=crlf
 *.ps1       text eol=crlf
 
+# Wird bei jedem Build mit LF neu geschrieben (backend/openapi), sonst wäre sie unter Windows ständig "geändert"
+backend/openapi/*.json text eol=lf
+
 # Binärdateien nie verändern oder zusammenführen
 *.docx binary
 *.pdf  binary
