@@ -58,6 +58,16 @@ jobs:
       - name: Build
         run: dotnet build "$SOLUTION" --no-restore -c Release
 
+      # Der Build schreibt backend/openapi/ara-v1.json neu. Weicht sie von der eingecheckten Datei ab,
+      # wurde eine Schnittstelle geändert, ohne die Datei zu committen (Issue #23).
+      - name: OpenAPI-Datei ist aktuell
+        shell: bash
+        run: |
+          if ! git diff --exit-code --stat -- backend/openapi/; then
+            echo "::error::backend/openapi/ara-v1.json ist veraltet. Lokal 'dotnet build' im Ordner backend ausführen und die Datei committen."
+            exit 1
+          fi
+
       - name: Tests
         run: dotnet test "$SOLUTION" --no-build -c Release --verbosity normal
 

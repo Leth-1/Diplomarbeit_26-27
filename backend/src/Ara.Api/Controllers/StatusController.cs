@@ -12,7 +12,9 @@ public class StatusController(AraDbContext db, TimeProvider zeit) : ControllerBa
 {
     public record StatusAntwort(string Anwendung, string Version, bool DatenbankErreichbar, DateTimeOffset Zeit);
 
+    /// <summary>Lebenszeichen der API: Name, Version, Datenbank erreichbar, aktuelle Zeit (UTC). Ohne Anmeldung.</summary>
     [HttpGet]
+    [ProducesResponseType<StatusAntwort>(StatusCodes.Status200OK)]
     public async Task<StatusAntwort> Get(CancellationToken ct) => new(
         "ARA",
         typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "0.0.0",

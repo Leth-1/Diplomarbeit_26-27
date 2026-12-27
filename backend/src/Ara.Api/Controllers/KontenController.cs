@@ -35,7 +35,7 @@ public class KontenController(
     [HttpGet("ich")]
     [Authorize]
     [ProducesResponseType<IchAntwort>(StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized, "application/problem+json")]
     public async Task<ActionResult<IchAntwort>> Ich()
     {
         var b = await benutzer.GetUserAsync(User);
@@ -194,7 +194,7 @@ public class KontenController(
     [HttpPost("abmelden")]
     [Authorize]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized, "application/problem+json")]
     public async Task<IActionResult> Abmelden()
     {
         await anmeldung.SignOutAsync();

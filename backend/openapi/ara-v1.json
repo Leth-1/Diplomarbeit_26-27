@@ -1,0 +1,619 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "ARA API",
+    "description": "Raumbuchungsplattform der Ordination Kliebergasse. Anmeldung über das Cookie ara.auth (POST /api/v1/konten/anmelden). Fehler kommen als Problem Details (application/problem+json), Beträge in Cent, Zeiten in UTC.",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/v1/konten/ich": {
+      "get": {
+        "tags": [
+          "Konten"
+        ],
+        "summary": "Das eigene Konto. Ohne Anmeldung: 401.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/IchAntwort"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IchAntwort"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IchAntwort"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/konten/registrieren": {
+      "post": {
+        "tags": [
+          "Konten"
+        ],
+        "summary": "Registriert ein Konto mit der Rolle Studierende und schickt einen Bestätigungslink (24 Stunden gültig).",
+        "description": "Antwortet immer mit 202 und demselben Text, auch wenn es die Adresse schon gibt (sonst könnte man\r\nausprobieren, wer ein Konto hat). In dem Fall wird nichts angelegt, die Person bekommt stattdessen\r\neine E-Mail \"Du hast bereits ein Konto\" mit Link zu \"Passwort vergessen\".\r\nUngültige Eingaben (auch ein zu schwaches Passwort) liefern 400 mit den Fehlern pro Feld.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrierenAnfrage"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrierenAnfrage"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrierenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/HinweisAntwort"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HinweisAntwort"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HinweisAntwort"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/konten/email-bestaetigen": {
+      "post": {
+        "tags": [
+          "Konten"
+        ],
+        "summary": "Bestätigt die E-Mail-Adresse mit den Daten aus dem Link. Danach ist die Anmeldung möglich.",
+        "description": "Ungültiger, abgelaufener (älter als 24 Stunden) oder fremder Token: 400. Erneutes Bestätigen mit einem\r\nnoch gültigen Link ist kein Fehler.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailBestaetigenAnfrage"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailBestaetigenAnfrage"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailBestaetigenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/konten/bestaetigung-senden": {
+      "post": {
+        "tags": [
+          "Konten"
+        ],
+        "summary": "Schickt einen neuen Bestätigungslink, falls es ein noch nicht bestätigtes Konto mit dieser Adresse gibt.",
+        "description": "Antwortet immer mit 202 und demselben Text, damit niemand herausfindet, welche Adressen ein Konto haben.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BestaetigungSendenAnfrage"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BestaetigungSendenAnfrage"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BestaetigungSendenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/HinweisAntwort"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HinweisAntwort"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HinweisAntwort"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/konten/anmelden": {
+      "post": {
+        "tags": [
+          "Konten"
+        ],
+        "summary": "Meldet an und setzt das Cookie `ara.auth` (HttpOnly, Secure, 8 Stunden gleitend).",
+        "description": "Alle Fehlschläge liefern dieselbe Antwort 401 mit demselben Text: falsches Passwort, unbekannte Adresse,\r\nnoch nicht bestätigte Adresse und gesperrtes Konto. Bewusst kein 423 (Locked) und kein eigener Text für\r\n\"nicht bestätigt\": beides würde verraten, dass es zu der Adresse ein Konto gibt.\r\nNach 5 Fehlversuchen ist das Konto 15 Minuten gesperrt, auch das richtige Passwort liefert dann 401.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnmeldenAnfrage"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnmeldenAnfrage"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnmeldenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/IchAntwort"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IchAntwort"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IchAntwort"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/konten/abmelden": {
+      "post": {
+        "tags": [
+          "Konten"
+        ],
+        "summary": "Meldet ab und löscht das Cookie. Ohne Anmeldung: 401.",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/status": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "Lebenszeichen der API: Name, Version, Datenbank erreichbar, aktuelle Zeit (UTC). Ohne Anmeldung.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusAntwort"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusAntwort"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusAntwort"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnmeldenAnfrage": {
+        "required": [
+          "email",
+          "passwort"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          },
+          "passwort": {
+            "maxLength": 128,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "description": "Anmelden mit E-Mail-Adresse und Passwort."
+      },
+      "BestaetigungSendenAnfrage": {
+        "required": [
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "description": "Neuen Bestätigungslink anfordern."
+      },
+      "EmailBestaetigenAnfrage": {
+        "required": [
+          "benutzerId",
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "benutzerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "token": {
+            "type": "string",
+            "description": "Der Token genau so, wie er im Link steht (Base64Url)."
+          }
+        },
+        "description": "Daten aus dem Bestätigungslink (`/email-bestaetigen?benutzerId=..&amp;token=..`)."
+      },
+      "HinweisAntwort": {
+        "required": [
+          "nachricht"
+        ],
+        "type": "object",
+        "properties": {
+          "nachricht": {
+            "type": "string"
+          }
+        },
+        "description": "Antwort, wenn die API eine E-Mail verschickt (oder bewusst nicht verrät, ob sie eine verschickt hat)."
+      },
+      "IchAntwort": {
+        "required": [
+          "id",
+          "email",
+          "vorname",
+          "nachname",
+          "rollen"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "vorname": {
+            "type": "string"
+          },
+          "nachname": {
+            "type": "string"
+          },
+          "rollen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "RegistrierenAnfrage": {
+        "required": [
+          "vorname",
+          "nachname",
+          "email",
+          "passwort"
+        ],
+        "type": "object",
+        "properties": {
+          "vorname": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "nachname": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "email": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          },
+          "passwort": {
+            "maxLength": 128,
+            "minLength": 0,
+            "type": "string",
+            "description": "Mindestens 10 Zeichen mit Groß- und Kleinbuchstaben und einer Ziffer."
+          }
+        },
+        "description": "Neues Konto für Studierende."
+      },
+      "StatusAntwort": {
+        "required": [
+          "anwendung",
+          "version",
+          "datenbankErreichbar",
+          "zeit"
+        ],
+        "type": "object",
+        "properties": {
+          "anwendung": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "datenbankErreichbar": {
+            "type": "boolean"
+          },
+          "zeit": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ValidationProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Konten"
+    },
+    {
+      "name": "Status"
+    }
+  ]
+}
