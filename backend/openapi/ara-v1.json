@@ -52,7 +52,7 @@
           "Konten"
         ],
         "summary": "Registriert ein Konto mit der Rolle Studierende und schickt einen Bestätigungslink (24 Stunden gültig).",
-        "description": "Antwortet immer mit 202 und demselben Text, auch wenn es die Adresse schon gibt (sonst könnte man\r\nausprobieren, wer ein Konto hat). In dem Fall wird nichts angelegt, die Person bekommt stattdessen\r\neine E-Mail \"Du hast bereits ein Konto\" mit Link zu \"Passwort vergessen\".\r\nUngültige Eingaben (auch ein zu schwaches Passwort) liefern 400 mit den Fehlern pro Feld.",
+        "description": "Antwortet immer mit 202 und demselben Text, auch wenn es die Adresse schon gibt (sonst könnte man\nausprobieren, wer ein Konto hat). In dem Fall wird nichts angelegt, die Person bekommt stattdessen\neine E-Mail \"Du hast bereits ein Konto\" mit Link zu \"Passwort vergessen\".\nUngültige Eingaben (auch ein zu schwaches Passwort) liefern 400 mit den Fehlern pro Feld.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -123,7 +123,7 @@
           "Konten"
         ],
         "summary": "Bestätigt die E-Mail-Adresse mit den Daten aus dem Link. Danach ist die Anmeldung möglich.",
-        "description": "Ungültiger, abgelaufener (älter als 24 Stunden) oder fremder Token: 400. Erneutes Bestätigen mit einem\r\nnoch gültigen Link ist kein Fehler.",
+        "description": "Ungültiger, abgelaufener (älter als 24 Stunden) oder fremder Token: 400. Erneutes Bestätigen mit einem\nnoch gültigen Link ist kein Fehler.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -238,7 +238,7 @@
           "Konten"
         ],
         "summary": "Meldet an und setzt das Cookie `ara.auth` (HttpOnly, Secure, 8 Stunden gleitend).",
-        "description": "Alle Fehlschläge liefern dieselbe Antwort 401 mit demselben Text: falsches Passwort, unbekannte Adresse,\r\nnoch nicht bestätigte Adresse und gesperrtes Konto. Bewusst kein 423 (Locked) und kein eigener Text für\r\n\"nicht bestätigt\": beides würde verraten, dass es zu der Adresse ein Konto gibt.\r\nNach 5 Fehlversuchen ist das Konto 15 Minuten gesperrt, auch das richtige Passwort liefert dann 401.",
+        "description": "Alle Fehlschläge liefern dieselbe Antwort 401 mit demselben Text: falsches Passwort, unbekannte Adresse,\nnoch nicht bestätigte Adresse und gesperrtes Konto. Bewusst kein 423 (Locked) und kein eigener Text für\n\"nicht bestätigt\": beides würde verraten, dass es zu der Adresse ein Konto gibt.\nNach 5 Fehlversuchen ist das Konto 15 Minuten gesperrt, auch das richtige Passwort liefert dann 401.",
         "requestBody": {
           "content": {
             "application/json": {
