@@ -16,6 +16,8 @@ Die Stunden kommen weiterhin in die Stundeneintragung, nicht hierher.
 
 | Datum | Wer | Bereich | Was |
 |---|---|---|---|
+| 27.12.2026 | Leth | Backend | Rollen auf allen Endpunkten: Anmeldung standardmäßig Pflicht, Richtlinien NurPersonal/NurStudierende, Test mit Soll-Liste aller Endpunkte (401/403) für A06 (PR #93, #22) |
+| 27.12.2026 | Leth | Backend | OpenAPI vollständig beschrieben und als backend/openapi/ara-v1.json eingecheckt (bei jedem Build aktuell, CI prüft das); TypeScript-Typen für das Frontend mit openapi-typescript (PR #92, #23) |
 | 22.12.2026 | Leth | Backend | Konten: E-Mail-Versand mit MailKit/Mailpit, Registrierung mit E-Mail-Bestätigung (ohne User Enumeration), Anmelden/Abmelden mit Sperre und Rate Limiting; 48 Tests (PR #90, #19–#21) |
 | 22.12.2026 | Leth | Git/Repo | CI mit GitHub Actions (Build, Tests, Prüfung auf verwundbare Pakete) als Pflicht-Check für main; Microsoft- und EF-Core-Pakete auf 10.0.16 (zwei Sicherheitslücken behoben) (PR #88, #17) |
 | 22.12.2026 | Leth | Projektmanagement | Teststrategie 0.1 (PR #87) und Projekthandbuch 1.1 mit agiler Arbeitsweise und Definition of Done (PR #89, Feedback Herr Graf #85) zur Abstimmung im Team vorgelegt |
