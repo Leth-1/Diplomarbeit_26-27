@@ -12,6 +12,7 @@ builder.Services.AddInfrastruktur();
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddAraAnmeldung();     // Identity mit Cookie, siehe Einrichtung/AnmeldungEinrichtung.cs
+builder.Services.AddAraBerechtigungen();     // Rollen-Richtlinien (A06), siehe Einrichtung/Berechtigungen.cs
 builder.Services.AddAraAnfrageBegrenzung();  // Rate Limiting für Anmelden und Registrieren (429)
 
 var app = builder.Build();
@@ -28,7 +29,7 @@ app.UseStatusCodePages();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();                                       // /openapi/v1.json
+    app.MapOpenApi().AllowAnonymous();                      // /openapi/v1.json
     app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "ARA API v1"));  // /swagger
 }
 
@@ -37,7 +38,8 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllers();
+// Jeder Controller-Endpunkt verlangt eine Anmeldung, außer er hat [AllowAnonymous] (A06).
+app.MapControllers().RequireAuthorization();
 
 app.Run();
 
