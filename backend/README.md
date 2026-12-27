@@ -108,6 +108,7 @@ Nur eine Person erstellt gleichzeitig Migrationen (Absprache mit Julius), sonst 
 
 - `Ara.Core` darf nichts von EF Core, SQLite oder `Ara.Infrastructure` verwenden (prüft `ArchitekturTests`).
 - Endpunkte liegen unter `/api/v1/...`, Fehler kommen als Problem Details.
+- **Berechtigungen (A06):** Jeder Controller-Endpunkt verlangt standardmäßig eine Anmeldung. Öffentlich nur mit `[AllowAnonymous]`, nur für eine Rolle mit `[Authorize(Policy = Berechtigungen.NurPersonal)]` bzw. `NurStudierende` (falsche Rolle: 403). Studierende sehen nur eigene Datensätze, fremde liefern 404. **Jeder neue Endpunkt kommt in `BerechtigungenTests.Regeln`**, sonst schlägt der Test fehl; die Tests prüfen dann automatisch 401 ohne Anmeldung und 403 mit falscher Rolle.
 - Beträge in Cent, Zeiten in UTC.
 - Geheimnisse (API-Schlüssel) nie ins Repo, sondern mit `dotnet user-secrets` im Projekt `Ara.Api`.
 - Jeder Pull Request mit Code bringt Tests mit, `dotnet test` muss grün sein.

@@ -44,7 +44,7 @@ public static class AnmeldungEinrichtung
             o.Events.OnRedirectToLogin = ctx => { ctx.Response.StatusCode = StatusCodes.Status401Unauthorized; return Task.CompletedTask; };
             o.Events.OnRedirectToAccessDenied = ctx => { ctx.Response.StatusCode = StatusCodes.Status403Forbidden; return Task.CompletedTask; };
         });
-        services.AddAuthorization();
+        // Berechtigungen (Rollen, Fallback-Richtlinie): siehe Berechtigungen.cs
 
         services.AddOptions<FrontendOptionen>().BindConfiguration(FrontendOptionen.Abschnitt);
         services.AddSingleton<KontoLinks>();
