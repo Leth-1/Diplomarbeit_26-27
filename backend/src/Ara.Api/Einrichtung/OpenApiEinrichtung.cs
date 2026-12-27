@@ -28,7 +28,22 @@ public static class OpenApiEinrichtung
                     + "Fehler kommen als Problem Details (application/problem+json), Beträge in Cent, Zeiten in UTC.",
             };
             return Task.CompletedTask;
+        })
+        // Mehrzeilige XML-Kommentare enthalten unter Windows \r\n, unter Linux \n. Einheitlich \n,
+        // damit openapi/ara-v1.json auf jedem Rechner und in der CI gleich herauskommt.
+        .AddOperationTransformer((operation, _, _) =>
+        {
+            operation.Summary = EinheitlicheZeilen(operation.Summary);
+            operation.Description = EinheitlicheZeilen(operation.Description);
+            return Task.CompletedTask;
+        })
+        .AddSchemaTransformer((schema, _, _) =>
+        {
+            schema.Description = EinheitlicheZeilen(schema.Description);
+            return Task.CompletedTask;
         }));
         return services;
     }
+
+    private static string? EinheitlicheZeilen(string? text) => text?.ReplaceLineEndings("\n");
 }
