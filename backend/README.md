@@ -53,6 +53,36 @@ Endpunkte unter `/api/v1/konten` (Details in Swagger): `registrieren`, `email-be
 - Nach 5 falschen Passwörtern ist das Konto 15 Minuten gesperrt.
 - Anmelden, Registrieren und Bestätigung-senden sind zusammen auf 10 Anfragen pro Minute und IP-Adresse begrenzt (Abschnitt `AnfrageBegrenzung`), danach 429 mit `Retry-After`.
 
+## OpenAPI und TypeScript-Typen
+
+Die Schnittstelle ist in OpenAPI 3.1 beschrieben. Beim Start in der Entwicklung unter `https://localhost:7075/openapi/v1.json` (Swagger-Oberfläche: `/swagger`), und **eingecheckt als [`openapi/ara-v1.json`](openapi/ara-v1.json)**.
+
+- Die Datei wird bei **jedem `dotnet build`** neu geschrieben. Wer einen Endpunkt ändert, committet sie mit. Die CI bricht ab, wenn sie veraltet ist.
+- Beschreibungen kommen aus den XML-Kommentaren (`/// <summary>`) der Controller. Jeder Endpunkt braucht eine Beschreibung und `ProducesResponseType` für jeden Statuscode, Fehler mit `ProblemDetails` und `"application/problem+json"` (prüft `OpenApiTests`).
+
+**Typen für das Frontend** (Werkzeug: [openapi-typescript](https://openapi-ts.dev), dazu `openapi-fetch` für typsichere Aufrufe):
+
+```bash
+cd frontend
+npm install -D openapi-typescript
+npm install openapi-fetch
+npx openapi-typescript ../backend/openapi/ara-v1.json -o src/api/schema.d.ts
+```
+
+Am besten als Skript in `frontend/package.json`: `"api:typen": "openapi-typescript ../backend/openapi/ara-v1.json -o src/api/schema.d.ts"`. Beispiel:
+
+```ts
+import createClient from "openapi-fetch";
+import type { paths } from "./schema";
+
+export const api = createClient<paths>({ baseUrl: "/", credentials: "include" });
+
+const { data, error } = await api.POST("/api/v1/konten/anmelden", {
+  body: { email, passwort },
+});
+// error ist ProblemDetails (401, 429 ...), data ist IchAntwort
+```
+
 ## Tests
 
 ```bash

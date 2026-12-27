@@ -6,7 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 // ---------- Dienste ----------
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();   // Fehler als Problem Details (RFC 9457)
-builder.Services.AddOpenApi("v1");      // OpenAPI-Beschreibung, daraus erzeugt Omar die TypeScript-Typen
+builder.Services.AddAraOpenApi();       // OpenAPI-Beschreibung, daraus erzeugt das Frontend die TypeScript-Typen (backend/openapi/)
 
 builder.Services.AddInfrastruktur();
 builder.Services.AddSingleton(TimeProvider.System);
@@ -17,7 +17,10 @@ builder.Services.AddAraAnfrageBegrenzung();  // Rate Limiting für Anmelden und 
 var app = builder.Build();
 
 // ---------- Datenbank ----------
-await app.Services.InitialisiereDatenbankAsync();
+// Beim Build startet das OpenAPI-Werkzeug (GetDocument.Insider) die App nur, um die Endpunkte zu lesen.
+// Dann keine Datenbank anlegen und keine Migrationen einspielen.
+if (!OpenApiEinrichtung.LaeuftAlsDokumentGenerator)
+    await app.Services.InitialisiereDatenbankAsync();
 
 // ---------- Pipeline ----------
 app.UseExceptionHandler();
